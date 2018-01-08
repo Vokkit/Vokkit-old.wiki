@@ -83,5 +83,28 @@ super('ban', '플레이어를 영구히 추방합니다.', '/ban <Player>', [
 이 플러그인은 `/ban <Player>`, `/ban <Player> <String>`의 두 가지 파라미터 형식이 존재합니다.
 
 ParameterType은 `require('../../../../src/io/github/Vokkit/command/parameter/ParameterType.js')`을 통해 접근할 수 있으며, ParameterType은 `STRING, NUMBER, PLAYER, BOOLEAN, UNLIMITED_STRING`의 5가지 종류가 존재합니다.
+#### 명령어 처리
+명령어 클래스에 `execute (parameterNumber, sender, parameter)` 메서드를 생성하세요. parameterType은 어떤 파라미터 형식으로 데이터가 들어오는지 알려주며, sender은 명령어를 실행한 `ConsoleCommandSender` 또는 `PlayerCommandSender`이며, parameter은 Parameter[]입니다.
+
+Parameter에서는 `getValue` 메서드를 통해 데이터를 얻을 수 있는데, ParameterType이 `STRING, UNLIMITED_STRING`인 경우 문자열, `NUMBER`인 경우 숫자, `BOOLEAN`인 경우 bool 값, `PLAYER`인 경우 플레이어를 반환합니다.
+
+switch문이나 if문과 parameterNumber을 통해 파라미터를 처리하고, 파라미터 형식이 올바르지 않은 경우를 대비해 default 또는 else에 오류 처리 코드를 작성하세요.
+
+다음은 EssentialCommands의 HealthCommand의 일부입니다.
+```javascript
+execute (parameterNumber, sender, parameter) {
+  switch (parameterNumber) {
+    case 0: // parameter: [ParameterType.PLAYER, ParameterType.NUMBER]
+      let player = parameter[0].getValue()
+      player.setHealth(Math.floor(parameter[1].getValue()))
+      break
+    default: //예외 처리
+      sender.sendMessage(this.getUsage())
+      break
+  }
+}
+```
+
+sender이 PlayerCommandSender인지 확인하려면, instanceof를 사용하거나 sender.getPlayer 메서드가 존재하는지 확인하면 됩니다.
 
 `주의: 위의 require 경로는 경로가 복잡하기에 작성된 것이며, 예제와 다른 경로에서 사용하는 경우 경로를 직접 지정해야 합니다.`
