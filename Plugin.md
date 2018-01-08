@@ -6,7 +6,7 @@
 * 서버 플러그인 폴더
 * 클라이언트 플러그인 폴더
 
-서버 / 클라이언트 플러그인 폴더 안에는 PluginBase를 상속하는 클래스 모듈 파일이 있어야 하며, manifest.json을 통해 파일을 지정해 주면 onLoad, onEnable, onDisable 메서드가 상황에 맞게 실행됩니다.
+서버 / 클라이언트 플러그인 폴더 안에는 PluginBase를 상속하는 클래스 모듈 파일이 있어야 하며, manifest.json을 통해 파일을 지정해 주면 `onLoad, onEnable, onDisable` 메서드가 상황에 맞게 실행됩니다.
 
 (서버 PluginBase는 `require('../../../src/io/github/Vokkit/plugin/PluginBase.js')`로, 클라이언트 PluginBase는 `require('../../../public/src/plugin/PluginBase.js')`로 접근할 수 있습니다.)
 #### manifest.json
@@ -88,7 +88,7 @@ ParameterType은 `require('../../../../src/io/github/Vokkit/command/parameter/Pa
 
 Parameter에서는 `getValue` 메서드를 통해 데이터를 얻을 수 있는데, ParameterType이 `STRING, UNLIMITED_STRING`인 경우 문자열, `NUMBER`인 경우 숫자, `BOOLEAN`인 경우 bool 값, `PLAYER`인 경우 플레이어를 반환합니다.
 
-switch문이나 if문과 parameterNumber을 통해 파라미터를 처리하고, 파라미터 형식이 올바르지 않은 경우를 대비해 default 또는 else에 오류 처리 코드를 작성하세요.
+`switch`문이나 `if`문과 `parameterNumber`을 통해 파라미터를 처리하고, 파라미터 형식이 올바르지 않은 경우를 대비해 `default` 또는 `else`에 오류 처리 코드를 작성하세요.
 
 다음은 EssentialCommands의 HealthCommand의 일부입니다.
 ```javascript
@@ -105,6 +105,6 @@ execute (parameterNumber, sender, parameter) {
 }
 ```
 
-sender이 PlayerCommandSender인지 확인하려면, instanceof를 사용하거나 sender.getPlayer 메서드가 존재하는지 확인하면 됩니다.
+sender이 `PlayerCommandSender`인지 확인하려면, `instanceof`를 사용하거나 `sender.getPlayer` 메서드가 존재하는지 확인하면 됩니다.
 
 `주의: 위의 require 경로는 경로가 복잡하기에 작성된 것이며, 예제와 다른 경로에서 사용하는 경우 경로를 직접 지정해야 합니다.`
